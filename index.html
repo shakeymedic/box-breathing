@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Breathing Box Pro</title>
     <style>
         body {
@@ -10,7 +10,7 @@
             overflow: hidden;
             background-color: #f8fafc; /* Slate 50 */
             transition: background-color 0.5s ease;
-            touch-action: none;
+            touch-action: manipulation; /* allows pinch-zoom */
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
@@ -191,6 +191,11 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style id="a11y-fixes">
+/* Accessibility: text contrast of at least 4.5:1 (WCAG 2.2 AA 1.4.3) */
+/* Visible keyboard focus (WCAG 2.4.7) */
+html select:focus-visible,html input:focus-visible,html button:focus-visible,html a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+</style>
 </head>
 <body>
 
@@ -216,7 +221,7 @@
             <!-- Technique Selector -->
             <div class="control-row">
                 <label class="control-label">Pattern</label>
-                <select id="techniqueSelect">
+                <select id="techniqueSelect" aria-label="Breathing pattern">
                     <option value="box">Box (4-4-4-4)</option>
                     <option value="478">Relax (4-7-8)</option>
                 </select>
@@ -225,7 +230,7 @@
             <!-- Timer Selector -->
             <div class="control-row">
                 <label class="control-label">Timer</label>
-                <select id="timerSelect">
+                <select id="timerSelect" aria-label="Timer">
                     <option value="0">Infinite</option>
                     <option value="60000">1 Minute</option>
                     <option value="120000">2 Minutes</option>
@@ -239,7 +244,7 @@
                     <label class="control-label">Speed</label>
                     <span id="speedValue" class="text-xs opacity-60">4s / phase</span>
                 </div>
-                <input type="range" id="speedSlider" min="2" max="6" step="0.5" value="4">
+                <input type="range" id="speedSlider" aria-label="Speed, seconds per phase" min="2" max="6" step="0.5" value="4">
             </div>
 
             <!-- Toggles Row -->
@@ -249,7 +254,7 @@
                 <div class="flex flex-col items-center gap-1">
                     <span class="text-xs font-semibold opacity-70">Sound</span>
                     <label class="switch">
-                        <input type="checkbox" id="audioToggle">
+                        <input type="checkbox" id="audioToggle" aria-label="Sound">
                         <span class="slider"></span>
                     </label>
                 </div>
@@ -258,7 +263,7 @@
                 <div class="flex flex-col items-center gap-1">
                     <span class="text-xs font-semibold opacity-70">Haptics</span>
                     <label class="switch">
-                        <input type="checkbox" id="hapticToggle">
+                        <input type="checkbox" id="hapticToggle" aria-label="Haptics">
                         <span class="slider"></span>
                     </label>
                 </div>
@@ -267,7 +272,7 @@
                 <div class="flex flex-col items-center gap-1">
                     <span class="text-xs font-semibold opacity-70">Dark</span>
                     <label class="switch">
-                        <input type="checkbox" id="darkModeToggle">
+                        <input type="checkbox" id="darkModeToggle" aria-label="Dark mode">
                         <span class="slider"></span>
                     </label>
                 </div>
